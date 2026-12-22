@@ -1,4 +1,4 @@
-package com.npontu.health_monitor;
+package com.npontu.healthmonitor;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
