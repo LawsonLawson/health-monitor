@@ -31,7 +31,7 @@ public class EndpointHealthChecker {
     }
 
     public ServiceHealth check(String name, String url)
-            throws IOException, InterruptedException {
+            throws InterruptedException {
 
             HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))
