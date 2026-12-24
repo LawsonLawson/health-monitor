@@ -15,21 +15,24 @@ class HealthResponseTest {
             "Authentication",
             "http://localhost:8081",
             HealthStatus.UP,
-            100
+            100,
+            null
     );
 
     private final ServiceHealth payment = new ServiceHealth(
             "Payment",
             "http://localhost:8082",
             HealthStatus.DOWN,
-            200
+            200,
+            "HTTP status 503"
     );
 
     private final ServiceHealth notification = new ServiceHealth(
             "Notification",
             "http://localhost:8083",
             HealthStatus.UP,
-            150
+            150,
+            null
     );
 
     @Test

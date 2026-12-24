@@ -4,7 +4,8 @@ public record ServiceHealth(
         String name,
         String url,
         HealthStatus status,
-        long responseTimeMs
+        long responseTimeMs,
+        String failureReason
 ) {
     public ServiceHealth {
         if (name == null || name.isBlank()) {
@@ -25,6 +26,14 @@ public record ServiceHealth(
 
         if (responseTimeMs < 0) {
             throw new IllegalArgumentException("Response time must not be negative");
+        }
+
+        if (status == HealthStatus.UP && failureReason != null) {
+            throw new IllegalArgumentException("Healthy service must not have a failure reason");
+        }
+
+        if (status == HealthStatus.DOWN && (failureReason == null || failureReason.isBlank())) {
+            throw new IllegalArgumentException("Unhealthy service must have a failure reason");
         }
     }
 }
