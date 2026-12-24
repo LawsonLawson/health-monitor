@@ -1,4 +1,3 @@
-
 package com.npontu.healthmonitor.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -15,6 +14,8 @@ import org.junit.jupiter.api.Test;
 
 import com.npontu.healthmonitor.model.HealthStatus;
 import com.npontu.healthmonitor.model.ServiceHealth;
+
+import java.time.Duration;
 
 class EndpointHealthCheckerTest {
 
@@ -35,7 +36,8 @@ class EndpointHealthCheckerTest {
                 server.getAddress().getPort();
 
         checker = new EndpointHealthChecker(
-                HttpClient.newHttpClient()
+                HttpClient.newHttpClient(),
+                Duration.ofSeconds(3)
         );
     }
 
@@ -50,6 +52,25 @@ class EndpointHealthCheckerTest {
         server.createContext("/health", exchange -> {
             exchange.sendResponseHeaders(statusCode, -1);
             exchange.close();
+        });
+    }
+    
+    private void configureDelayedResponse(long delayMs) {
+        server.createContext("/health", exchange -> {
+
+            try {
+                Thread.sleep(delayMs);
+
+                exchange.sendResponseHeaders(200, -1);
+            } catch (InterruptedException exception) {
+                Thread.currentThread().interrupt();
+
+            } catch (IOException exception) {
+                // perhaps the client may have timeut and closed the connection
+
+            } finally {
+                exchange.close();
+            }
         });
     }
 
@@ -102,5 +123,43 @@ class EndpointHealthCheckerTest {
         );
 
         assertEquals(HealthStatus.DOWN, result.status());
+    }
+
+    @Test
+    void shouldReturnDownWhenEndpointTimesOut() throws Exception {
+        configureDelayedResponse(600);
+
+        EndpointHealthChecker timeoutChecker =
+                new EndpointHealthChecker(
+                        HttpClient.newHttpClient(),
+                        Duration.ofMillis(100)
+                    );
+
+        ServiceHealth result = timeoutChecker.check(
+                "Payment Service",
+                baseUrl + "/health"
+        );
+
+        assertEquals(HealthStatus.DOWN, result.status());
+        assertEquals("Request timed out", result.failureReason());
+        assertTrue(result.responseTimeMs() >= 0);
+    }
+
+    @Test
+    void shouldReturnDownWhenConnectionFails() throws Exception {
+        server.stop(0);
+        server = null;
+
+        ServiceHealth result = checker.check(
+                "Payment Service",
+                baseUrl + "/health"
+        );
+
+        assertEquals(HealthStatus.DOWN, result.status());
+        assertEquals(
+                "Connection or network failure",
+                result.failureReason()
+           );
+        assertTrue(result.responseTimeMs() >= 0);
     }
 }
