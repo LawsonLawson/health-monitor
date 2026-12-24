@@ -23,14 +23,14 @@ HTTP status codes.
 
 ## Technology Stack
 
-Java 21
-Spring Boot 4.2.1
-Spring Web MVC
-Java HTTP Client
-Maven
-JUnit 5
-Mockito
-MockMvc
+- Java 21
+- Spring Boot 4.2.1
+- Spring Web MVC
+- Java HTTP Client
+- Maven
+- JUnit 5
+- Mockito
+- MockMvc
 
 ### Main Components
 
