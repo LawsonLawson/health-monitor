@@ -34,18 +34,18 @@ MockMvc
 
 ### Main Components
 
-`HealthController` : Exposes the REST endpoint and coordinates health checks.
-`EndpointHealthChecker` : Sends HTTP requests to monitored services and
+HealthController : Exposes the REST endpoint and coordinates health checks.
+EndpointHealthChecker : Sends HTTP requests to monitored services and
 evaluates their responses.
-`HealthAggregator` : Combines individual service results into an overall
+HealthAggregator : Combines individual service results into an overall
 health status.
-`HealthProperties` : Loads health-monitoring configuration from application
+HealthProperties : Loads health-monitoring configuration from application
 properties.
-`MonitoredService` : Represents an individual service configuration.
-`ServiceHealth` : Represents the health result of an individual service.
-`HealthResponse` : Represents the aggregated health report.
-`HealthStatus` : Defines the possible health states: `UP`, `DEGRADED`,
-and `DOWN`.
+MonitoredService : Represents an individual service configuration.
+ServiceHealth : Represents the health result of an individual service.
+HealthResponse : Represents the aggregated health report.
+HealthStatus : Defines the possible health states: `UP`, `DEGRADED`,
+and DOWN.
 
 ## Prerequisites
 
@@ -180,10 +180,10 @@ Example response when all services are healthy:
 
 The application supports three overall health states:
 
-`UP` : All monitored services are healthy.
-`DEGRADED` : At least one service is healthy and at least one service is
+UP : All monitored services are healthy.
+DEGRADED : At least one service is healthy and at least one service is
 unhealthy.
-`DOWN` : All monitored services are unhealthy.
+DOWN : All monitored services are unhealthy.
 
 For individual services, the status is either `UP` or `DOWN`.
 
@@ -195,8 +195,8 @@ as unhealthy results.
 
 ### HTTP Status Codes
 
-`200 OK` : All monitored services are healthy (`UP`).
-`503 Service Unavailable` : The overall status is `DEGRADED` or `DOWN`.
+200 OK : All monitored services are healthy (`UP`).
+503 Service Unavailable : The overall status is `DEGRADED` or `DOWN`.
 
 The HTTP response status allows external monitoring systems and infrastructure
 tools to identify whether the monitored system is fully healthy.
