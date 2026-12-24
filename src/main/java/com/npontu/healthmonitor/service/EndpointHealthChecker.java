@@ -1,4 +1,3 @@
-
 package com.npontu.healthmonitor.service;
 
 import java.io.IOException;

@@ -1,4 +1,3 @@
-
 package com.npontu.healthmonitor.config;
 
 import java.net.http.HttpClient;
