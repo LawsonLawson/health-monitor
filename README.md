@@ -340,7 +340,7 @@ These are potential areas I thought of for future development.
 
 
 - BROWSER
-![Spring App Screenshot Test in Browser](./demoRef/AppHealthCheckerDemo-Browswer.png)
+![Spring App Screenshot Test in Browser](./demoRef/AppHealthCheckerDemo-Browser.png)
 
 
 ## Mockup Service DEMO
