@@ -333,6 +333,27 @@ checks continuously in the background.
 
 These are potential areas I thought of for future development.
 
+## App DEMO
+
+- TERMINAL
+![Spring App Test Screenshot in Terminal](./demoRef/AppHealthCheckerDemo-Terminal.png)
+
+
+- BROWSER
+![Spring App Screenshot Test in Browser](./demoRef/AppHealthCheckerDemo-Browswer.png)
+
+
+## Mockup Service DEMO
+
+- TERMINAL
+![Mock Service Test Screenshot in Terminal](./demoRef/MockHealthCheckerDemo-Terminal.png)
+
+
+- BROWSER 
+![Mock Service Test Screenshot in Browswer](./demoRef/MockHealthCheckerDemo-Browser.png)
+
+
+
 ## Author
 
 **Lawson Israel Pascal**
